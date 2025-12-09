@@ -1,0 +1,515 @@
+/* BASIC RESET */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #222;
+  line-height: 1.6;
+  background-color: #fdf8ff;
+}
+
+/* REUSABLE CONTAINER */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* HEADER */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #f0d7ff;
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 0;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: #b42288;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 0.95rem;
+}
+
+.nav a {
+  text-decoration: none;
+  color: #444;
+  transition: color 0.2s ease;
+}
+
+.nav a:hover {
+  color: #b42288;
+}
+
+/* MOBILE NAV TOGGLE */
+.nav-toggle {
+  display: none;
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+}
+
+/* HERO SECTION */
+.hero {
+  padding: 4rem 0 3rem;
+  background: radial-gradient(circle at top left, #ffe6f7, #fdf8ff);
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.hero__text h1 {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+  color: #3a1330;
+}
+
+.hero__text p {
+  margin-bottom: 1rem;
+  max-width: 500px;
+}
+
+.hero__badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: #b42288;
+  color: #fff;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.hero__buttons {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.hero-img {
+  width: 100%;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  object-fit: cover;
+}
+
+
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn--primary {
+  background: #b42288;
+  color: #fff;
+}
+
+.btn--primary:hover {
+  opacity: 0.9;
+}
+
+.btn--outline {
+  background: transparent;
+  border-color: #b42288;
+  color: #b42288;
+}
+
+.btn--outline:hover {
+  background: #ffe6f7;
+}
+
+.hero__highlights {
+  list-style: none;
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.hero__highlights li + li {
+  margin-top: 0.3rem;
+}
+
+/* HERO IMAGE */
+.hero__image-placeholder {
+  height: 260px;
+  border-radius: 1.5rem;
+  border: 2px dashed #b42288;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: #b42288;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* SECTIONS */
+.section {
+  padding: 3.5rem 0;
+}
+
+.section--light {
+  background: #fff;
+}
+
+.section__title {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+  color: #3a1330;
+}
+
+.section__subtitle {
+  text-align: center;
+  font-size: 0.95rem;
+  color: #666;
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+/* GRID SYSTEM */
+.grid {
+  display: grid;
+  gap: 1.8rem;
+}
+
+.grid--4-cols {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grid--3-cols {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* FEATURES */
+.feature-card {
+  background: #fff;
+  border-radius: 0.9rem;
+  padding: 1.2rem;
+  box-shadow: 0 9px 20px rgba(0, 0, 0, 0.03);
+  border: 1px solid #f3d8ff;
+}
+
+.feature-card h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+  color: #b42288;
+}
+
+.feature-card p {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+/* PRODUCTS */
+.section--light {
+  background: #fff;
+}
+
+.product-grid {
+  margin-top: 1.5rem;
+}
+
+.product-card {
+  background: #fdf8ff;
+  border-radius: 1rem;
+  padding: 1rem;
+  border: 1px solid #f0d7ff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.product-img {
+  height: 160px;
+  border-radius: 0.8rem;
+  margin-bottom: 0.4rem;
+}
+
+.product-img--placeholder {
+  border: 2px dashed #d59bd1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: #b42288;
+  background: #fff;
+}
+
+.product-card h3 {
+  font-size: 1rem;
+  color: #3a1330;
+}
+
+/* OFFERS */
+.offers {
+  display: flex;
+  justify-content: center;
+}
+
+.offers__content {
+  background: linear-gradient(135deg, #b42288, #ff7aac);
+  border-radius: 1.2rem;
+  padding: 2rem;
+  color: #fff;
+  max-width: 650px;
+  text-align: left;
+}
+
+.offers__content .section__title {
+  color: #fff;
+  text-align: left;
+  margin-bottom: 0.8rem;
+}
+
+.offers__list {
+  list-style: none;
+  margin-bottom: 0.8rem;
+}
+
+.offers__list li + li {
+  margin-top: 0.4rem;
+}
+
+.offers__note {
+  font-size: 0.8rem;
+  opacity: 0.9;
+  margin-bottom: 1rem;
+}
+
+/* STEPS (HOW IT WORKS) */
+.steps {
+  margin-top: 1.5rem;
+}
+
+.step {
+  background: #fdf8ff;
+  border-radius: 1rem;
+  padding: 1.2rem;
+  text-align: center;
+  border: 1px solid #f0d7ff;
+}
+
+.step__number {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  margin: 0 auto 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #b42288;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* TESTIMONIALS */
+.testimonials {
+  margin-top: 1.5rem;
+}
+
+.testimonial {
+  background: #fff;
+  border-radius: 1rem;
+  padding: 1.1rem;
+  border: 1px solid #f0d7ff;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.02);
+}
+
+.testimonial span {
+  display: block;
+  margin-top: 0.6rem;
+  font-weight: 600;
+  color: #b42288;
+}
+
+/* CONTACT */
+.contact {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.contact__text {
+  margin-bottom: 1rem;
+}
+
+.contact__list {
+  list-style: none;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.contact__list li + li {
+  margin-top: 0.4rem;
+}
+
+.contact__form-wrapper {
+  background: #fdf8ff;
+  border-radius: 1rem;
+  padding: 1.2rem;
+  border: 1px solid #f0d7ff;
+}
+
+.contact__form-wrapper h3 {
+  margin-bottom: 0.7rem;
+  color: #3a1330;
+}
+
+.contact__form {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.contact__form input,
+.contact__form textarea {
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.5rem;
+  border: 1px solid #d9bed4;
+  font-size: 0.9rem;
+  font-family: inherit;
+}
+
+/* FOOTER */
+.footer {
+  background: #2b1324;
+  color: #f8e9ff;
+  padding: 1rem 0;
+  font-size: 0.8rem;
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* SCROLL ANIMATION */
+.section,
+.hero {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.section--visible,
+.hero--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero__inner,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .grid--4-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grid--3-cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 5%;
+    background: #fff;
+    padding: 0.7rem 1rem;
+    border-radius: 0.7rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .nav--open {
+    display: flex;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid--4-cols,
+  .grid--3-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__text h1 {
+    font-size: 1.8rem;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    gap: 0.4rem;
+    text-align: center;
+  }
+}
+
+/* WHATSAPP FLOATING BUTTON */
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25d366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  z-index: 999;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whatsapp-float img {
+  width: 38px;
+  height: 38px;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
